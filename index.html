@@ -5,19 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Ali Ahadi, Node.js and TypeScript backend developer in Mashhad with 3 years of production experience on PKI Registration Authority services. Explore production experience, projects and AI experiments."
+      content="علی احدی، توسعه‌دهندهٔ بک‌اند Node.js و TypeScript در مشهد با ۳ سال سابقهٔ کار عملیاتی روی سیستم‌های PKI، Redis، تست Mocha، GitLab CI/CD و پایش سرویس‌ها."
     />
+    <link rel="canonical" href="https://ali-ahadi1105.github.io/" />
+    <link rel="alternate" hreflang="fa" href="https://ali-ahadi1105.github.io/" />
+    <link rel="alternate" hreflang="en" href="https://ali-ahadi1105.github.io/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://ali-ahadi1105.github.io/en/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ali-ahadi1105.github.io/" />
-    <meta property="og:title" content="Ali Ahadi · Backend Developer · Node.js & TypeScript" />
+    <meta property="og:title" content="علی احدی | توسعه‌دهندهٔ بک‌اند Node.js و TypeScript" />
     <meta
       property="og:description"
-      content="Backend Developer with 3 years of production experience in Node.js, TypeScript, Redis, Mocha, GitLab CI/CD, and observability (OpenSearch, SigNoz, Grafana)."
+      content="توسعه‌دهندهٔ بک‌اند با ۳ سال سابقهٔ کار عملیاتی روی Node.js، TypeScript، Redis، Mocha، GitLab CI/CD و پایش با OpenSearch، SigNoz و Grafana."
     />
     <meta property="og:image" content="https://ali-ahadi1105.github.io/assets/projects/nimbus1.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/mark.svg" />
-    <title>Ali Ahadi · Backend Developer · Node.js & TypeScript</title>
+    <title>علی احدی | توسعه‌دهندهٔ بک‌اند Node.js و TypeScript</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ali Ahadi",
+        "alternateName": "علی احدی",
+        "url": "https://ali-ahadi1105.github.io/",
+        "image": "https://ali-ahadi1105.github.io/assets/projects/nimbus1.webp",
+        "jobTitle": "Backend Developer",
+        "description": "Backend Developer with 3 years of production experience in Node.js, TypeScript, PKI Registration Authority systems, Redis, Mocha testing, GitLab CI/CD, and observability.",
+        "email": "mailto:aliahadi.f1105@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mashhad",
+          "addressCountry": "IR"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Khayyam University"
+        },
+        "sameAs": [
+          "https://github.com/ali-ahadi1105",
+          "https://www.linkedin.com/in/ali-ahadi-112920264/"
+        ],
+        "knowsAbout": [
+          "Node.js",
+          "TypeScript",
+          "JavaScript",
+          "REST API",
+          "Public Key Infrastructure (PKI)",
+          "Redis",
+          "Mocha",
+          "PostgreSQL",
+          "NestJS",
+          "Go",
+          "Docker",
+          "GitLab CI/CD",
+          "Linux",
+          "OpenSearch",
+          "SigNoz",
+          "Grafana",
+          "Google ADK",
+          "RAG",
+          "Model Context Protocol (MCP)"
+        ]
+      }
+    </script>
     <script>
       // Apply preferences before first paint. Explicit links override local defaults.
       const preferences = {
@@ -35,7 +86,16 @@
         },
       }
       const params = new URLSearchParams(location.search)
-      const lang = (params.get('lang') || preferences.read('lang')) === 'fa' ? 'fa' : 'en'
+      const pathEn = /^\/en(\/|$)/.test(location.pathname)
+      const lang = params.has('lang')
+        ? params.get('lang') === 'fa'
+          ? 'fa'
+          : 'en'
+        : pathEn
+          ? 'en'
+          : preferences.read('lang') === 'fa'
+            ? 'fa'
+            : 'en'
       const initialDark = params.has('dark')
         ? params.get('dark') === '1'
         : preferences.read('theme') === 'dark'

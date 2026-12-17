@@ -1,8 +1,9 @@
 // Project covers, gallery, and independently addressable case studies.
 const grid = $('#grid'),
-  dialog = $('#project')
-const src = (name) => 'assets/projects/' + name
-$('.pdf').href = 'output/pdf/Ali-Ahadi-' + lang + '.pdf'
+  dialog = $('#project'),
+  assetBase = document.documentElement.dataset.base || ''
+const src = (name) => assetBase + 'assets/projects/' + name
+$('.pdf').href = assetBase + 'output/pdf/Ali-Ahadi-' + lang + '.pdf'
 function setList(list) {
   grid.classList.toggle('list', list)
   $('#list-mode').setAttribute('aria-pressed', list)
@@ -58,7 +59,7 @@ projects.forEach((p, i) => {
   if (images.length) {
     const img = new Image()
     img.loading = 'lazy'
-    img.alt = ''
+    img.alt = title + (images[0][en ? 2 : 1] ? ' — ' + images[0][en ? 2 : 1] : '')
     img.src = src(images[0][0])
     cover.append(img)
     if (p.images?.length) preview(card, cover, images)

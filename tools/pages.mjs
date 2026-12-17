@@ -50,6 +50,62 @@ for (const path of files) {
 const html = readFileSync('index.html', 'utf8').replace('<html ', '<html data-static ')
 if (!html.includes('<html data-static ')) throw Error('Missing static mode')
 writeFileSync(join(stage, 'index.html'), html)
+const enHtml = html
+  .replace('<html data-static lang="fa" dir="rtl">', '<html data-static data-base="../" lang="en" dir="ltr">')
+  .replace(
+    /<title>[\s\S]*?<\/title>/,
+    '<title>Ali Ahadi · Backend Developer · Node.js & TypeScript</title>',
+  )
+  .replace(
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+    '<meta name="description" content="Ali Ahadi, Backend Developer in Node.js and TypeScript with 3 years of production experience on PKI Registration Authority services, Redis, Mocha, GitLab CI/CD, and observability." />',
+  )
+  .replace(
+    '<link rel="canonical" href="https://ali-ahadi1105.github.io/" />',
+    '<link rel="canonical" href="https://ali-ahadi1105.github.io/en/" />',
+  )
+  .replace(
+    '<meta property="og:url" content="https://ali-ahadi1105.github.io/" />',
+    '<meta property="og:url" content="https://ali-ahadi1105.github.io/en/" />',
+  )
+  .replace(
+    /<meta property="og:title" content="[^"]*" \/>/,
+    '<meta property="og:title" content="Ali Ahadi · Backend Developer · Node.js & TypeScript" />',
+  )
+  .replace(
+    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
+    '<meta property="og:description" content="Backend Developer with 3 years of production experience in Node.js, TypeScript, Redis, Mocha, GitLab CI/CD, and observability (OpenSearch, SigNoz, Grafana)." />',
+  )
+  .replace(
+    /(href|src)="(style\.css|projects\.js|profile\.js|app\.js|gallery\.js|lab\.js|assets\/|output\/)/g,
+    '$1="../$2',
+  )
+mkdirSync(join(stage, 'en'), { recursive: true })
+writeFileSync(join(stage, 'en/index.html'), enHtml)
+writeFileSync(
+  join(stage, 'robots.txt'),
+  'User-agent: *\nAllow: /\n\nSitemap: https://ali-ahadi1105.github.io/sitemap.xml\n',
+)
+writeFileSync(
+  join(stage, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ali-ahadi1105.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://ali-ahadi1105.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ali-ahadi1105.github.io/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ali-ahadi1105.github.io/en/" />
+  </url>
+  <url>
+    <loc>https://ali-ahadi1105.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://ali-ahadi1105.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ali-ahadi1105.github.io/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ali-ahadi1105.github.io/en/" />
+  </url>
+</urlset>
+`,
+)
 writeFileSync(join(stage, '.nojekyll'), '')
 const site = 'output/pages'
 if (existsSync(site)) {
@@ -72,7 +128,7 @@ if (process.argv.includes('--publish')) {
   try {
     git('clone', '--single-branch', remote, '.')
     git('branch', '-M', 'main')
-    const allowed = new Set([...files, 'index.html', '.nojekyll'])
+    const allowed = new Set([...files, 'index.html', 'en/index.html', 'robots.txt', 'sitemap.xml', '.nojekyll'])
     for (const path of git('ls-files', '-z').split('\0').filter(Boolean)) {
       if (allowed.has(path)) continue
       if (
