@@ -1,0 +1,16 @@
+{
+  "name": "ali-ahadi-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build:pages": "node tools/pages.mjs",
+    "deploy:pages": "node tools/pages.mjs --publish",
+    "start": "node server.ts",
+    "test": "node --test tests/*.test.ts",
+    "pdf": "node tools/render-pdf.cjs",
+    "test:ui": "node tests/ui.cjs"
+  }
+}

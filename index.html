@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Ali Ahadi, Node.js and TypeScript backend developer in Mashhad with 3 years of production experience on PKI Registration Authority services. Explore production experience, projects and AI experiments."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ali-ahadi1105.github.io/" />
+    <meta property="og:title" content="Ali Ahadi · Backend Developer · Node.js & TypeScript" />
+    <meta
+      property="og:description"
+      content="Backend Developer with 3 years of production experience in Node.js, TypeScript, Redis, Mocha, GitLab CI/CD, and observability (OpenSearch, SigNoz, Grafana)."
+    />
+    <meta property="og:image" content="https://ali-ahadi1105.github.io/assets/sunset.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/mark.svg" />
+    <title>Ali Ahadi · Backend Developer · Node.js & TypeScript</title>
+    <script>
+      // Apply preferences before first paint. Explicit links override local defaults.
+      const preferences = {
+        read(key) {
+          try {
+            return localStorage.getItem(key)
+          } catch {
+            return null
+          }
+        },
+        write(key, value) {
+          try {
+            localStorage.setItem(key, value)
+          } catch {}
+        },
+      }
+      const params = new URLSearchParams(location.search)
+      const lang = (params.get('lang') || preferences.read('lang')) === 'fa' ? 'fa' : 'en'
+      const initialDark = params.has('dark')
+        ? params.get('dark') === '1'
+        : preferences.read('theme') === 'dark'
+      const root = document.documentElement
+      root.lang = lang
+      root.dir = lang === 'fa' ? 'rtl' : 'ltr'
+      root.classList.toggle('dark', initialDark)
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="projects.js"></script>
+    <script defer src="profile.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="gallery.js"></script>
+    <script defer src="lab.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#work" data-en="Skip to projects">رفتن به پروژه‌ها</a>
+    <header>
+      <a href="#top" class="sticker logo" dir="ltr"><strong>&gt;_</strong> Ali Ahadi</a>
+      <nav class="sticker" id="nav">
+        <a href="#bio" data-en="About">دربارهٔ من</a><a href="#services" data-en="Services">خدمات</a
+        ><a href="#experience" data-en="Experience">سابقه</a><a href="#work" data-en="Work">پروژه‌ها</a
+        ><a href="#now" data-en="Now">این روزها</a><a href="#contact" data-en="Contact">تماس</a>
+      </nav>
+      <div class="tools sticker">
+        <button id="theme" aria-label="تم" data-aria="Theme">
+          <svg viewBox="0 0 24 24">
+            <path d="M19.8 14.2A8.5 8.5 0 119.8 4a7.5 7.5 0 0010 10.2Z" />
+          </svg></button
+        ><button id="lang" aria-label="Switch to English" data-aria="تغییر زبان به فارسی" data-en="فا">
+          EN</button
+        ><a class="blue" href="output/pdf/Ali_Ahadi_Resume.pdf" download
+          ><span data-en="Résumé">رزومه</span> ↗</a
+        >
+      </div>
+      <button
+        class="sticker menu"
+        id="menu"
+        aria-label="فهرست"
+        data-aria="Menu"
+        aria-controls="nav"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+    </header>
+    <main>
+      <section id="journey">
+        <div id="intro">
+          <div class="opening">
+            <h1>
+              <span data-en="I build APIs in Node.js.">با Node.js بک‌اند می‌سازم.</span
+              ><span class="muted" data-en="I keep them running.">بعد از انتشار هم پشتیبانی می‌کنم.</span>
+            </h1>
+            <p
+              data-en="I’m Ali Ahadi, a backend developer with 3 years of production experience in Node.js and TypeScript — owning PKI Registration Authority flows for 7,000–9,000 daily users, from API design and testing to CI/CD and observability."
+            >
+              من علی احدی هستم؛ توسعه‌دهندهٔ بک‌اند با ۳ سال سابقهٔ کار عملیاتی روی Node.js و TypeScript.
+              در سیستم‌های PKI جریان کامل ثبت‌نام تا صدور گواهی را برای ۷ تا ۹ هزار کاربر روزانه
+              توسعه می‌دهم، تست می‌کنم و در محیط عملیاتی نگه می‌دارم.
+            </p>
+            <div class="shortcuts">
+              <a class="blue" href="#work" data-en="View my work ↓">نمونه‌کارها ↓</a
+              ><a href="#contact" data-en="Discuss a project ↗">گفت‌وگو دربارهٔ پروژه ↗</a>
+            </div>
+          </div>
+          <div class="scene" dir="ltr">
+            <div id="bits" aria-hidden="true"></div>
+            <div class="illustration">
+              <button
+                id="mac"
+                aria-label="اجرای درخواست سلام"
+                data-aria="Run hello request"
+                aria-pressed="false"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 520 440"
+                  fill="none"
+                  id="computer"
+                  dir="ltr"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="shell" x2=".73" y2="1">
+                      <stop stop-color="#fff" />
+                      <stop offset=".31" stop-color="#f5f3ee" />
+                      <stop offset=".9" stop-color="#cecac3" />
+                      <stop offset="1" stop-color="#bcbab3" />
+                    </linearGradient>
+                    <linearGradient id="side" x2=".85" y2=".4">
+                      <stop stop-color="#cdc9c0" />
+                      <stop offset=".66" stop-color="#a7a39c" />
+                      <stop offset="1" stop-color="#88857f" />
+                    </linearGradient>
+                    <linearGradient id="base" x2="0" y2="1">
+                      <stop stop-color="#4a4843" />
+                      <stop offset=".4" stop-color="#97948e" />
+                      <stop offset="1" stop-color="#ccc8be" />
+                    </linearGradient>
+                    <linearGradient id="rim" x2=".3" y2="1">
+                      <stop stop-color="#888780" />
+                      <stop offset=".51" stop-color="#c6c2bb" />
+                      <stop offset="1" stop-color="#fffefa" />
+                    </linearGradient>
+                    <linearGradient id="tube" x2=".7" y2="1">
+                      <stop stop-color="#080e19" />
+                      <stop offset=".38" stop-color="#232735" />
+                      <stop offset=".89" stop-color="#0d101c" />
+                      <stop offset="1" stop-color="#222635" />
+                    </linearGradient>
+                    <linearGradient id="shine" x2=".7" y2="1">
+                      <stop stop-color="#fff" stop-opacity=".32" />
+                      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                    </linearGradient>
+                    <linearGradient id="wire" x2="0" y2="1">
+                      <stop stop-color="#658aff" />
+                      <stop offset=".6" stop-color="#1246f7" />
+                      <stop offset="1" stop-color="#1129b1" />
+                    </linearGradient>
+                    <pattern id="crt-lines" width="2" height="3.2" patternUnits="userSpaceOnUse">
+                      <path d="M0 1H3" stroke="#000" opacity=".23" />
+                    </pattern>
+                    <pattern id="vents" width="7" height="70" patternUnits="userSpaceOnUse">
+                      <rect width="4.2" height="70" rx="2" fill="#423f39" />
+                      <path d="M5 0V70" stroke="#ebebe4" />
+                    </pattern>
+                    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+                      <feGaussianBlur stdDeviation="7" />
+                    </filter>
+                    <g id="face">
+                      <path
+                        d="M165 121h16v31h-16zm79 0h16v31h-16zm-65 49h10v10h47v-10h10v11h-9v9h-49v-9h-9z"
+                      />
+                    </g>
+                  </defs>
+                  <ellipse
+                    cx="256"
+                    cy="378"
+                    rx="213"
+                    ry="26"
+                    fill="#292743"
+                    opacity=".13"
+                    filter="url(#glow)"
+                  />
+                  <g id="wireline" stroke-width="5" stroke-linecap="round">
+                    <path
+                      d="M297 321Q456 308 455 353Q454 370 415 371M128 311C22 316 64 370 124 362"
+                      stroke="url(#wire)"
+                    />
+                    <path
+                      d="M337 317Q454 312 454 352M128 310Q60 315 72 343"
+                      stroke="#7194ff"
+                      stroke-width="1.5"
+                    />
+                  </g>
+                  <g id="monitor" transform="translate(4 6) rotate(-3 250 200)">
+                    <ellipse
+                      cx="246"
+                      cy="332"
+                      rx="148"
+                      ry="20"
+                      fill="#1a1521"
+                      opacity=".46"
+                      filter="url(#glow)"
+                    />
+                    <path
+                      d="M115 277H391V309Q391 323 375 325L320 340H133Q115 340 115 322Z"
+                      fill="url(#base)"
+                      stroke="#817e79"
+                    />
+                    <path d="M303 295L390 277V315L324 338H303Z" fill="#5e5a54" opacity=".64" />
+                    <path
+                      d="M102 42L158 25Q164 23 173 23H365Q396 23 399 54L405 268Q405 293 383 300L317 318L277 307L300 48Z"
+                      fill="url(#side)"
+                      stroke="#908d86"
+                    />
+                    <path
+                      d="M102 43L159 25Q167 23 180 23H365Q385 23 392 34L328 51L112 48Z"
+                      fill="#e1ded6"
+                    />
+                    <path d="M354 51L356 296M355 51L357 296" stroke="#756f69" stroke-width="1" />
+                    <path d="M357 51L359 298" stroke="#c7c2b9" />
+                    <path d="M363 233l35-9v59l-35 10Z" fill="url(#vents)" />
+                    <path d="M362 84l32-8v56l-32 9Z" fill="url(#vents)" />
+                    <rect
+                      x="85"
+                      y="40"
+                      width="257"
+                      height="280"
+                      rx="23"
+                      fill="url(#shell)"
+                      stroke="#a19d97"
+                      stroke-width="1.6"
+                    />
+                    <rect
+                      x="88"
+                      y="42"
+                      width="250"
+                      height="273"
+                      rx="21"
+                      stroke="white"
+                      stroke-opacity=".48"
+                      stroke-width="3"
+                    />
+                    <rect
+                      x="103"
+                      y="61"
+                      width="220"
+                      height="184"
+                      rx="22"
+                      fill="url(#rim)"
+                      stroke="#afaba6"
+                    />
+                    <rect x="109" y="68" width="208" height="170" rx="18" fill="#333333" />
+                    <rect
+                      x="114"
+                      y="73"
+                      width="198"
+                      height="160"
+                      rx="17"
+                      fill="url(#tube)"
+                      stroke="#070811"
+                      stroke-width="3"
+                    />
+                    <path d="M126 88Q130 78 156 79H290Q215 90 123 177Z" fill="url(#shine)" />
+                    <g class="smile">
+                      <use href="#face" fill="#124dff" filter="url(#glow)" />
+                      <use href="#face" fill="#719bff" stroke="#accfff" stroke-width="1.4" />
+                    </g>
+                    <g class="success" font-family="monospace" font-weight="bold">
+                      <text x="139" y="144" font-size="31" fill="#ceff65">200 OK</text>
+                      <text x="140" y="174" font-size="14" fill="#d6f7ff">GET /hello</text>
+                    </g>
+                    <rect x="113" y="73" width="199" height="159" rx="17" fill="url(#crt-lines)" />
+                    <rect x="111" y="263" width="34" height="29" rx="5" stroke="#f5f3ee" fill="#b6b4b1" />
+                    <rect x="113" y="264" width="31" height="26" rx="4" fill="url(#wire)" />
+                    <path d="M118 283l6-12h4l-6 12zm7 0l6-12h3l6 12h-4l-3.5-7-3.5 7z" fill="#fff" />
+                    <rect x="204" y="266" width="111" height="12" rx="5" fill="#f7f4ed" />
+                    <rect x="204" y="264" width="111" height="12" rx="5" fill="#827e77" />
+                    <rect x="209" y="266" width="102" height="7" rx="3" fill="#1c1b1a" />
+                    <circle cx="309" cy="290" r="4" fill="#68665f" />
+                    <circle cx="309" cy="290" r="2.6" fill="#baff42" />
+                  </g>
+                  <g id="keyboard" transform="translate(84 353) rotate(-3) skewX(-25)">
+                    <rect
+                      width="276"
+                      height="59"
+                      rx="10"
+                      fill="#87847c"
+                      stroke="#8b8985"
+                      stroke-width="2"
+                    />
+                    <rect width="275" height="50" rx="8" fill="url(#shell)" stroke="#aaa69f" />
+                    <rect x="10" y="5" width="255" height="39" rx="5" fill="#73716d" />
+                    <g id="keys" />
+                  </g>
+                  <g id="mouse" transform="translate(388 353) rotate(-7) skewX(12)">
+                    <rect width="47" height="53" rx="17" fill="#83817e" />
+                    <rect width="47" height="48" rx="17" fill="url(#shell)" stroke="#aaa69f" />
+                    <path d="M1 18h45M23 0v18" stroke="#98948c" />
+                    <rect x="20" y="6" width="6" height="10" rx="3" fill="url(#wire)" />
+                  </g>
+                </svg>
+              </button>
+              <div class="annotation">
+                <span data-en="Say hello!">بهم سلام کن!</span
+                ><svg viewBox="0 0 124 48">
+                  <path d="M3 5C28 40 65 44 116 26M92 20Q109 24 117 26Q108 30 99 43" />
+                </svg>
+              </div>
+              <button class="sticker greeting" id="wave">
+                <span id="hi" aria-live="polite" data-en="Hey, I’m Ali">سلام، من علی‌ام</span>
+                <span class="hand">👋🏻</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="disks" dir="ltr" aria-hidden="true"></div>
+          <h2 class="bridge">
+            <span data-en="From a new feature">از توسعهٔ یک قابلیت</span><br /><span
+              class="muted"
+              data-en="to a live service."
+              >تا اجرای آن روی سرور.</span
+            >
+          </h2>
+          <a href="#bio" class="scroll"><span data-en="Get to know me">بیشتر دربارهٔ من</span> ↓</a>
+        </div>
+      </section>
+
+      <section id="bio">
+        <div class="wrap">
+          <div class="introline">
+            <span class="sticker" data-en="About me">دربارهٔ من</span
+            ><span data-en="Mashhad, Iran · UTC+3:30">مشهد، ایران</span>
+          </div>
+          <h2 class="me">
+            <span data-en="I design and run">من سرویس‌های</span>
+            <em data-en="production APIs">بک‌اند عملیاتی</em>
+            <span data-en="that stay reliable under">را طوری می‌سازم که زیر بار</span>
+            <em data-en="real traffic.">کاربران واقعی</em><span data-en=""> پایدار بمانند.</span>
+          </h2>
+          <div class="columns">
+            <p
+              data-en="With 3 years of production backend experience in Node.js and TypeScript, I take end-to-end ownership of services — from API design, relational database modeling, and external service integration to automated testing and troubleshooting. On a PKI Registration Authority system serving 7,000–9,000 daily users, I’ve owned the full flow from user registration and identity verification to Certificate Authority (CA) issuance, using Redis for session management, shared state across load-balanced instances, and pre-persistence staging."
+            >
+              با ۳ سال سابقهٔ عملیاتی در Node.js و TypeScript، مالکیت سرتاسری سرویس‌های بک‌اند را بر عهده
+              دارم؛ از طراحی API، مدل‌سازی پایگاه‌دادهٔ رابطه‌ای و اتصال به سرویس‌های بیرونی تا تست و
+              عیب‌یابی. در سامانهٔ مرکز ثبت‌نام (RA) یک سیستم PKI با ۷ تا ۹ هزار کاربر روزانه، کل جریان
+              ثبت‌نام، احراز هویت و صدور گواهی (متصل به CA) را مدیریت کرده‌ام و از Redis برای مدیریت
+              نشست، اشتراک وضعیت بین سرورهای load-balanced و لایهٔ میانی پیش از ذخیره‌سازی استفاده
+              می‌کنم.
+            </p>
+            <p
+              data-en="I work comfortably across Layered, Clean, and Service-Based architectures, backing changes with unit, API, functional, and integration tests in Mocha. I automate releases with GitLab CI/CD and Bash on Linux, and investigate production issues using Grafana alongside custom dashboards in OpenSearch and SigNoz. Outside my core Node.js/TypeScript work, I build microservices and CLI/AI tools with Go, NestJS, NATS, PostgreSQL, Docker, Google ADK, RAG, and MCP."
+            >
+              در معماری‌های لایه‌ای، Clean و سرویس‌محور کدنویسی و بازآرایی انجام می‌دهم و برای جلوگیری از
+              خطا تست‌های واحد، API، عملکردی و یکپارچه با Mocha می‌نویسم. انتشار سرویس‌ها را با GitLab
+              CI/CD و اسکریپت‌های Bash روی لینوکس خودکار می‌کنم و برای عیب‌یابی در OpenSearch، SigNoz و
+              Grafana داشبورد می‌سازم. در پروژه‌های شخصی هم با Go، NestJS، NATS، PostgreSQL، Docker و
+              ابزارهای ایجنت هوش مصنوعی (Google ADK، RAG و MCP) سرویس می‌سازم.
+            </p>
+          </div>
+          <div class="facts">
+            <div>
+              <small data-en="Education">تحصیلات</small
+              ><b data-en="B.Sc. in Software Engineering">کارشناسی مهندسی نرم‌افزار</b
+              ><span data-en="Khayyam University, Mashhad · 2021">دانشگاه خیام مشهد، ۲۰۲۱</span>
+            </div>
+            <div>
+              <small data-en="Collaboration">همکاری و زبان</small
+              ><b data-en="English (Working Proficiency) · Persian (Native)"
+                >انگلیسی (کاربردی) · فارسی (زبان مادری)</b
+              ><span data-en="Strong reading, listening & async communication · UTC+3:30"
+                >خواندن و درک شنیداری قوی · منطقهٔ زمانی UTC+3:30 · آمادهٔ همکاری ریموت</span
+              >
+            </div>
+            <a
+              class="sticker"
+              target="_blank"
+              href="output/pdf/Ali_Ahadi_Resume.pdf"
+              data-en="Full résumé ↗"
+              >رزومهٔ کامل ↗</a
+            >
+          </div>
+        </div>
+      </section>
+      <section id="services">
+        <div class="wrap">
+          <div class="heading">
+            <h2 data-en="How I can help.">چه کمکی می‌توانم بکنم؟</h2>
+            <p data-en="Pick a task to see how I’d approach it and what I’d deliver.">
+              یک موضوع را انتخاب کنید تا روش کار و خروجی آن را ببینید.
+            </p>
+          </div>
+          <div class="choose">
+            <div id="options" role="group" aria-label="خدمات" data-aria="Services"></div>
+            <article id="task" aria-live="polite">
+              <div id="tags" dir="ltr"></div>
+              <h3 id="need"></h3>
+              <p id="plan"></p>
+              <div class="outcome">
+                <small data-en="What you get">خروجی کار</small><strong id="out"></strong>
+              </div>
+              <a id="go" class="blue"></a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="experience" class="wrap">
+        <div class="position">
+          <span class="sticker" data-en="Team experience">تجربهٔ تیمی</span
+          ><span data-en="Sep 2023 – Present · Mashhad, Iran">از سپتامبر ۲۰۲۳ تاکنون، مشهد</span>
+        </div>
+        <div class="job">
+          <div>
+            <h2 data-en="Backend Developer">توسعه‌دهندهٔ بک‌اند</h2>
+            <h3 data-en="Part Software Group">گروه نرم‌افزاری پارت</h3>
+          </div>
+          <div>
+            <p
+              data-en="I develop and maintain production backend services for the Registration Authority (RA) component of a PKI system used by 7,000–9,000 daily users — covering the end-to-end flow from registration and verification to certificate issuance integrated with CA services, built with Node.js, TypeScript (custom Node.js-based framework) and relational databases."
+            >
+              در تیم توسعهٔ سامانهٔ زیرساخت کلید عمومی (PKI) با حدود ۷ تا ۹ هزار کاربر روزانه، سرویس‌های
+              بک‌اند مرکز ثبت‌نام (RA) را با Node.js، تایپ‌اسکریپت (چارچوب اختصاصی مبتنی بر Node.js) و
+              پایگاه‌داده‌های رابطه‌ای توسعه می‌دهم و نگهداری می‌کنم؛ از ثبت‌نام و احراز هویت تا اتصال به
+              مرکز صدور گواهی (CA).
+            </p>
+            <p
+              data-en="I use Redis in production for session management and shared state across load-balanced instances, write unit, API, functional and integration tests with Mocha, and build OpenSearch and SigNoz dashboards alongside Grafana to investigate production issues. I also write GitLab CI/CD pipelines with Bash on Linux and participate in merge request reviews following the Issue → Dev → Review → Merge → Release workflow across Layered, Clean and Service-Based architectures."
+            >
+              در محیط عملیاتی از Redis برای مدیریت نشست و اشتراک وضعیت بین سرورهای load-balanced استفاده
+              می‌کنم، تست‌های واحد، API، عملکردی و یکپارچه را با Mocha می‌نویسم و برای عیب‌یابی در
+              OpenSearch و SigNoz داشبورد می‌سازم (در کنار Grafana). همچنین پایپ‌لاین‌های GitLab CI/CD را
+              با Bash در محیط لینوکس می‌نویسم و در معماری‌های لایه‌ای، Clean و سرویس‌محور، فرایند
+              Issue → Dev → Review → Merge → Release و بازبینی کدها را دنبال می‌کنم.
+            </p>
+            <details>
+              <summary data-en="Signature-image storage service (Redis staging + filesystem)">
+                سرویس ذخیره و بازیابی تصویر امضا (لایهٔ میانی Redis + فایل‌سیستم)
+              </summary>
+              <p
+                data-en="I built and maintained a signature-image storage and retrieval service used by the RA service to store user signature images and serve them to other services, using Redis as a pre-persistence staging layer before writing files to the filesystem."
+              >
+                سرویس ذخیره و بازیابی تصویر امضا را برای مرکز ثبت‌نام ساختم و نگهداری کردم تا تصاویر امضای
+                کاربران را ذخیره کند و در اختیار سایر سرویس‌ها بگذارد؛ در این سرویس از Redis به‌عنوان لایهٔ
+                میانی پیش از ذخیره‌سازی نهایی روی فایل‌سیستم استفاده می‌شود.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="work" class="wrap">
+        <div class="heading">
+          <h2 data-en="Selected work.">پروژه‌های منتخب</h2>
+          <p
+            data-en="A selection from my GitHub projects. Open any project to see the interface, the decisions behind it and the source code."
+          >
+            منتخبی از پروژه‌های گیت‌هاب من. برای دیدن رابط کاربری، جزئیات فنی و کد هر پروژه، آن را باز
+            کنید.
+          </p>
+        </div>
+        <div class="worktools">
+          <div class="views" role="group" aria-label="نمای پروژه‌ها" data-aria="Project layout">
+            <button id="gallery-mode" aria-pressed="true" data-en="Gallery">تصویری</button
+            ><button id="list-mode" aria-pressed="false" data-en="List">فهرست</button>
+          </div>
+          <a class="pdf" href="output/pdf/Ali-Ahadi-fa.pdf" download data-en="Portfolio PDF ↓"
+            >دانلود پورتفولیو ↓</a
+          >
+        </div>
+        <div id="grid"></div>
+        <a
+          class="repositories sticker"
+          href="https://github.com/ali-ahadi1105?tab=repositories"
+          target="_blank"
+          rel="noopener"
+          data-en="All repositories ↗"
+          >همهٔ مخزن‌ها ↗</a
+        >
+      </section>
+
+      <section class="wrap" id="now">
+        <div class="heading">
+          <h2 data-en="What I’m exploring.">این روزها چه یاد می‌گیرم؟</h2>
+          <p data-en="Here’s what I’m studying and trying out in my own projects outside work.">
+            این‌ها موضوعاتی هستند که بیرون از کار تیمی، به‌صورت خودآموز دنبال می‌کنم و در پروژه‌های شخصی
+            امتحان می‌کنم.
+          </p>
+        </div>
+        <div id="studies"></div>
+        <a class="sticker" href="#about" data-en="Explore my toolkit ↓">ابزارهای من ↓</a>
+      </section>
+      <section id="lab" class="wrap">
+        <div class="heading">
+          <h2 data-en="Interactive experiments.">تجربه‌های تعاملی</h2>
+          <p
+            data-en="Try the gallery, hold the deploy button, or follow a sample feature through review. These demos run in your browser."
+          >
+            گالری را امتحان کنید، دکمهٔ انتشار را نگه دارید یا مراحل بازبینی یک قابلیت نمونه را ببینید.
+            این دموها در مرورگر شما اجرا می‌شوند.
+          </p>
+        </div>
+        <div class="panels">
+          <article>
+            <div class="stage pocket">
+              <div class="phone">
+                <div class="status" dir="ltr">9:41 <strong>Ali Studio</strong></div>
+                <input
+                  id="search"
+                  hidden
+                  type="search"
+                  placeholder="جست‌وجو"
+                  aria-label="جست‌وجو"
+                  data-aria="Search"
+                />
+                <div id="feed"></div>
+                <div class="glass">
+                  <i></i><button data-en="All">همه</button><button data-en="Saved">ذخیره‌ها</button
+                  ><button data-en="Search">جست‌وجو</button>
+                </div>
+              </div>
+            </div>
+            <h3 data-en="A portfolio in your pocket">گالری جیبی</h3>
+            <p data-en="Double-tap a screen or use the heart. Try the glass tabs.">
+              با دو ضربه روی تصویر یا انتخاب قلب، آن را ذخیره کنید و با تب‌های شیشه‌ای بین بخش‌ها جابه‌جا
+              شوید.
+            </p>
+          </article>
+          <article>
+            <div class="stage field">
+              <canvas aria-hidden="true" id="dots"></canvas
+              ><button
+                id="hold"
+                aria-label="برای شبیه‌سازی انتشار، دکمه را نگه دارید"
+                data-aria="Hold to simulate deployment"
+                dir="ltr"
+              >
+                <span>Hold to deploy</span>
+              </button>
+            </div>
+            <h3 data-en="A release you can feel">انتشار با یک اشاره</h3>
+            <p data-en="Hold to gather the particles. Release early to cancel the simulated deployment.">
+              دکمه را نگه دارید تا ذره‌ها جمع شوند. اگر زود رها کنید، شبیه‌سازی انتشار لغو می‌شود.
+            </p>
+          </article>
+          <article>
+            <div class="stage deploy" dir="ltr">
+              <div id="shipper"></div>
+              <div id="switches"></div>
+            </div>
+            <h3 data-en="From code to release">از کد تا انتشار</h3>
+            <p
+              data-en="Follow a sample feature through code, tests and review. Select any stage to pause."
+            >
+              برای توقف در هر مرحله از فرایند توسعه، تست و بازبینی، آن مرحله را انتخاب کنید.
+            </p>
+          </article>
+          <article>
+            <div class="stage cinema">
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster="assets/sunset.jpg"
+                src="assets/afterglow.mp4"
+              ></video>
+            </div>
+            <h3 data-en="Afterglow">پس‌تاب</h3>
+            <p data-en="A 20-second motion study with an original electronic score.">
+              یک غروب متحرک ۲۰ ثانیه‌ای با موسیقی الکترونیک اختصاصی.
+            </p>
+            <a href="assets/afterglow.mp4" class="video-download" download data-en="Download video ↓"
+              >دانلود ویدئو ↓</a
+            >
+          </article>
+        </div>
+        <div class="lab-links">
+          <button class="experiment sticker" data-en="Try the booking API ↗">آزمایش رزرو نوبت ↗</button
+          ><button class="experiment sticker" data-en="Explore sales data ↗">بررسی داشبورد فروش ↗</button>
+        </div>
+      </section>
+      <section class="wrap" id="about">
+        <h2 data-en="Tools I use and study.">ابزارهای کار و یادگیری</h2>
+        <p data-en="Scroll to organize, drag to rearrange, tap a tool to see how I use it.">
+          با اسکرول، ابزارها مرتب می‌شوند. هر ابزار را جابه‌جا کنید یا روی آن بزنید تا کاربردش را ببینید.
+        </p>
+        <div class="tray">
+          <div class="row">
+            <button class="sticker" id="set" data-en="What I’m learning">ابزارهای در حال یادگیری</button
+            ><button class="sticker" id="sort" data-en="Tidy up">مرتب کن</button>
+          </div>
+          <div id="stickers" dir="ltr"></div>
+          <p id="caption" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="heading">
+          <h2 data-en="Tell me about your project.">دربارهٔ پروژه‌تان بنویسید.</h2>
+          <div class="times">
+            <div class="sticker clock" dir="ltr">Mashhad <time></time></div>
+            <div class="sticker clock" dir="ltr">
+              <span data-en="Your time">ساعت شما</span> <time></time>
+            </div>
+          </div>
+        </div>
+        <p
+          data-en="What are you building, what’s already in place, and where do you need help? Send me a short brief or a link to the project."
+        >
+          چه چیزی می‌سازید، تا امروز چه کارهایی انجام شده و کجا به کمک نیاز دارید؟ شرح کوتاه یا لینک پروژه
+          را برایم بفرستید.
+        </p>
+        <div class="social">
+          <a href="mailto:aliahadi.f1105@gmail.com" dir="ltr">aliahadi.f1105@gmail.com ↗</a
+          ><button id="copy" aria-live="polite" data-en="Copy">کپی</button
+          ><a href="https://github.com/ali-ahadi1105" target="_blank" rel="noopener">GitHub ↗</a
+          ><a href="output/pdf/Ali_Ahadi_Resume.pdf" target="_blank" rel="noopener" data-en="Résumé ↗"
+            >رزومه ↗</a
+          ><a href="https://www.linkedin.com/in/ali-ahadi-112920264/" target="_blank" rel="noopener"
+            >LinkedIn ↗</a
+          ><a href="#top" data-en="Back to top ↑">بازگشت به بالا ↑</a>
+        </div>
+        <div class="name" dir="ltr">Ali Ahadi<span>.</span></div>
+      </div>
+    </footer>
+    <dialog id="project" aria-labelledby="projectName">
+      <div class="modal-top">
+        <button id="share" data-en="Copy link">کپی لینک</button
+        ><button id="close" class="sticker" aria-label="بستن" data-aria="Close" autofocus>×</button>
+      </div>
+      <h2 id="projectName"></h2>
+      <p id="details"></p>
+      <div class="viewer">
+        <a
+          id="zoom"
+          aria-label="مشاهدهٔ تصویر کامل"
+          data-aria="View full image"
+          target="_blank"
+          rel="noopener"
+          ><img id="pic" alt=""
+        /></a>
+        <div id="gallery" dir="ltr">
+          <button id="prev" aria-label="تصویر قبلی" data-aria="Previous image">←</button
+          ><span id="counter" aria-live="polite" dir="auto"></span
+          ><button id="next" aria-label="تصویر بعدی" data-aria="Next image">→</button>
+        </div>
+        <div class="thumbs" dir="ltr"></div>
+      </div>
+      <div class="social">
+        <span id="stack" dir="ltr"></span
+        ><a id="visit" target="_blank" rel="noopener" class="blue" data-en="Visit site ↗">دیدن سایت ↗</a
+        ><a id="source" target="_blank" rel="noopener" class="blue">GitHub ↗</a>
+      </div>
+      <button class="case-next"></button>
+    </dialog>
+    <dialog id="example" aria-labelledby="demo-title">
+      <button class="sticker dismiss" aria-label="بستن" data-aria="Close">×</button>
+      <h2 id="demo-title"></h2>
+      <div id="body"></div>
+    </dialog>
+  </body>
+</html>
