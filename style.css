@@ -1137,6 +1137,9 @@ dialog[open] {
 .panels article {
   min-width: 0;
 }
+.panels article:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+}
 .stage {
   aspect-ratio: 1.18;
   min-height: 395px;

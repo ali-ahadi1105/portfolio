@@ -25,8 +25,6 @@ const files = new Set([
   'profile.js',
   'lab.js',
   'assets/mark.svg',
-  'assets/sunset.jpg',
-  'assets/afterglow.mp4',
   ...[
     'OFL.txt',
     'Geist-OFL.txt',
@@ -77,7 +75,11 @@ if (process.argv.includes('--publish')) {
     const allowed = new Set([...files, 'index.html', '.nojekyll'])
     for (const path of git('ls-files', '-z').split('\0').filter(Boolean)) {
       if (allowed.has(path)) continue
-      if (!/^assets[/]projects[/][a-z0-9_-]+[.](png|jpe?g|svg|webp)$/i.test(path))
+      if (
+        !/^assets[/]projects[/][a-z0-9_-]+[.](png|jpe?g|svg|webp)$/i.test(path) &&
+        path !== 'assets/sunset.jpg' &&
+        path !== 'assets/afterglow.mp4'
+      )
         throw Error('Unexpected remote file: ' + path)
       git('rm', '--', path)
     }

@@ -177,11 +177,10 @@ setInterval(() => {
 ;(() => {
   const copy = {
     fa: {
-      titles: ['سامانهٔ رزرو نوبت', 'داشبورد فروش', 'پس‌تاب'],
+      titles: ['سامانهٔ رزرو نوبت', 'داشبورد فروش'],
       desc: [
         'ثبت و لغو نوبت با بررسی درخواست‌های هم‌زمان و جلوگیری از رزرو تکراری.',
         'بررسی درآمد و تعداد سفارش‌ها به تفکیک بازهٔ زمانی و کانال فروش.',
-        'یک کلیپ ۲۰ ثانیه‌ای با منظرهٔ متحرک غروب و موسیقی الکترونیک اختصاصی.',
       ],
       demo: 'پروژهٔ نمایشی',
       close: 'بستن',
@@ -198,16 +197,12 @@ setInterval(() => {
       orders: 'سفارش',
       csv: 'دریافت CSV',
       sample: 'داده‌های آزمایشی، نوامبر ۲۰۲۶',
-      music:
-        'این کلیپ با کمک هوش مصنوعی ساخته شده. برای تصویر متحرک از زبان سی‌پلاس‌پلاس و برای ساخت موسیقی از پایتون استفاده شده است.',
-      download: 'دانلود ویدئو',
     },
     en: {
-      titles: ['Booking API', 'Sales dashboard', 'Afterglow'],
+      titles: ['Booking API', 'Sales dashboard'],
       desc: [
         'Book and cancel appointments while preventing two requests from claiming the same slot.',
         'Explore revenue and order volume by date range and sales channel.',
-        'A 20-second animated sunset with an original electronic score.',
       ],
       demo: 'Demo project',
       close: 'Close',
